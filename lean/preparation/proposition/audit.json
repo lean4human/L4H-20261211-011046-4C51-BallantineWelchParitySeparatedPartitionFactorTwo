@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The partition with a single part equal to the weight is a valid ordinary partition at every admitted weight.",
+      "clause": "partition-domain",
+      "conclusion": "Each qualifying multiset contributes one element to its family cardinality, irrespective of the ordering of its parts.",
+      "definitions": "The multiset of positive natural parts with prescribed total is equivalent to the paper’s nonincreasing presentation of partitions with multiplicities.",
+      "dependencies": "Mathlib supplies Nat.Partition and the cardinality operation on its qualifying subtypes.",
+      "hypotheses": "The outer range guard implies a positive weight. Each member of Nat.Partition has positive parts with the prescribed sum.",
+      "nonvacuity": "At weight twenty-three, the multiset consisting of twenty-three ones is a partition and qualifies for both counts.",
+      "quantifiers": "For each admissible weight the subtype ranges over all Mathlib partitions of precisely that weight.",
+      "scope_and_credit": "The ordinary partition domain is the one defined by Alanazi, Kalita, Mahanta and Saikia on page 1 and used by the second clause of Conjecture 10.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every pure-parity partition satisfies the universal comparison because there is no pair of opposite parity.",
+      "clause": "parity-order",
+      "conclusion": "The comparison inside the predicate is strict, so every lower part is smaller than every upper part of the other parity.",
+      "definitions": "For lower parity one, the odd parts lie below the even parts. For lower parity zero, the even parts lie below the odd parts.",
+      "dependencies": "The order is expressed directly with multiset membership, natural remainders and strict natural-number comparison.",
+      "hypotheses": "The parity tests select the two blocks through remainders modulo two. The even distinctness condition is also required in each family.",
+      "nonvacuity": "At weight twenty-three, nineteen ones and a four exhibit the odd-below-even order. The parts twenty-one and two exhibit the even-below-odd order.",
+      "quantifiers": "The predicate checks every pair of parts with the specified lower parity and its opposite parity.",
+      "scope_and_credit": "Page 1 describes the subscript as the lower block and the superscript as the upper block. These two orders are the families compared in (1.16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty even filter is duplicate-free. A partition containing repeated even parts fails the filter condition in either order.",
+      "clause": "multiplicity-and-part-one",
+      "conclusion": "Both cardinalities count the ordinary families with a distinct even block and an unrestricted odd block.",
+      "definitions": "Filtering keeps exactly the even parts with their multiplicities, and Nodup requires each of those parts to occur at most once.",
+      "dependencies": "Mathlib supplies multiset filtering and Nodup, and the remainder test selects even parts independently of the lower parity.",
+      "hypotheses": "Part one is an admissible positive part. The odd parts are subject to parity separation and the partition sum, with unrestricted multiplicity.",
+      "nonvacuity": "The partition into repeated ones shows that unrestricted odd multiplicity has qualifying examples throughout the asserted range.",
+      "quantifiers": "Both family subtypes apply the same distinctness check to all even parts in the partition.",
+      "scope_and_credit": "Page 1 specifies the distinct and unrestricted part types. Page 3 introduces a separate non-unitary family that excludes part one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partition into ones is admitted at every asserted weight. The single-part partition of weight twenty-six is admitted in both families as a distinct pure-even case.",
+      "clause": "single-parity-convention",
+      "conclusion": "Each allowed pure-parity partition belongs to both subtypes, as required by the stated convention.",
+      "definitions": "A pure odd partition satisfies both separation predicates and has an empty even filter. A pure even partition qualifies in both counts exactly when its even parts are distinct.",
+      "dependencies": "The separation implications express the single-parity rule through the absence of opposite-parity pairs. The even filter remains subject to Nodup.",
+      "hypotheses": "A single-parity partition still has the prescribed weight and positive parts, and any even parts must be pairwise distinct.",
+      "nonvacuity": "The all-ones partition and the single even part at weight twenty-six both realize the allowed single-parity cases.",
+      "quantifiers": "For either choice of lower parity, the strict condition universally quantifies over opposite-parity pairs and requires no witness of either parity.",
+      "scope_and_credit": "Page 2 explicitly credits Cristina Ballantine and Amanda Welch for the convention that includes both types of single-parity partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twenty-three and twenty-five impose proof obligations. Twenty-two and twenty-four fall outside the range guard.",
+      "clause": "explicit-range-and-strict-comparison",
+      "conclusion": "The target’s strict less-than relation places twice the even-below-odd count on the left and the odd-below-even count on the right, which is precisely the source greater-than comparison.",
+      "definitions": "The larger side in the notation of (1.16) has lower parity one. The doubled side has lower parity zero.",
+      "dependencies": "The comparison uses natural multiplication and strict order on the cardinalities computed by the two subtype definitions.",
+      "hypotheses": "The equality branch admits weight twenty-three. The inequality branch admits every weight at least twenty-five, of either parity.",
+      "nonvacuity": "The guard holds at twenty-three, twenty-five and every larger natural weight, with a qualifying all-ones partition for each family at each such weight.",
+      "quantifiers": "The outer universal quantifier covers every natural weight satisfying either branch of the source range.",
+      "scope_and_credit": "The four paper authors state the full explicit range on page 19. Their Theorem 1.13 treats Convention (A), and Remark 10.6 establishes an eventual Convention (BW) bound from the earlier asymptotic results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "066311c118ac1e9768a1a3aee258167013a03e1c13c1ca564af7c1f9fa38e76d",
+  "repository": "lean4human/L4H-20261211-011046-4C51-BallantineWelchParitySeparatedPartitionFactorTwo",
+  "reviewer_operation": "site-review-OYqLrj5Xa3FFndveYF2mu29LE08aUFEDhuQJK-snOiQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full standalone Convention (BW) sentence of Conjecture 10.3, using (1.16) and the definitions on pages 1 and 2. The Lean target preserves ordinary positive parts, the two strict parity orders, even distinctness, unrestricted odd multiplicities, both allowed pure-parity cases, the exceptional weight and the entire tail. The first sentence of the conjecture separately poses a fivefold inequality for even non-unitary weights in Convention (A).",
+  "source_digest": "6ea9e2de14c0ed8299000caa956631ea0308ff3071dda3595fb2c033c8c7abf3",
+  "target_id": "proposition"
+}
