@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A partition of $n$ is an unordered collection of positive integer parts with total $n$, with multiplicities.",
+      "id": "partition-domain",
+      "lean_fragment": "Nat.card {q : Nat.Partition n //\n      separated n lowerParity q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $p_{ou}^{ed}(n)$ counts the partitions of $n$ in which every odd part is smaller than every even part.\n- $p_{ed}^{ou}(n)$ counts the partitions of $n$ in which every even part is smaller than every odd part.",
+      "id": "parity-order",
+      "lean_fragment": "∀ a ∈ q.parts, ∀ b ∈ q.parts,\n      a % 2 = lowerParity → b % 2 = 1 - lowerParity → a < b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In both counts the even parts are pairwise distinct and the odd parts may repeat. The part $1$ is allowed.",
+      "id": "multiplicity-and-part-one",
+      "lean_fragment": "separated n lowerParity q ∧\n        (q.parts.filter (fun part => part % 2 = 0)).Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Either parity may be absent. A partition into odd parts alone or into distinct even parts alone is included in both counts.",
+      "id": "single-parity-convention",
+      "lean_fragment": "∀ a ∈ q.parts, ∀ b ∈ q.parts,\n      a % 2 = lowerParity → b % 2 = 1 - lowerParity → a < b\n  let count (n lowerParity : ℕ) : ℕ :=\n    Nat.card {q : Nat.Partition n //\n      separated n lowerParity q ∧\n        (q.parts.filter (fun part => part % 2 = 0)).Nodup}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that\n$$\np_{ou}^{ed}(n) > 2p_{ed}^{ou}(n)\n$$\nfor $n=23$ and for every integer $n\\ge 25$.",
+      "id": "explicit-range-and-strict-comparison",
+      "lean_fragment": "∀ n : ℕ, (n = 23 ∨ 25 ≤ n) → 2 * count n 0 < count n 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-899db07fd9f845a4ee9a7a0ec2f190b734020ab7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts unordered partitions with distinct even parts and unrestricted odd multiplicities. It applies the strict factor-of-two comparison at weight twenty-three and at every weight at least twenty-five.",
+      "credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta and Manjil P. Saikia posed this range in the second clause of Conjecture 10.3. Cristina Ballantine and Amanda Welch are credited for the convention. The authors use asymptotic results of Kathrin Bringmann, William Craig and Caner Nazaroglu to obtain the inequality for sufficiently large weights.",
+      "motivation": "Reversing which parity lies below the other changes the number of partitions. The conjecture gives the explicit weights at which the family with odd parts below the even parts has strictly more than twice the count for the reverse order, when both allowed single-parity classes are included.",
+      "statement": "For every positive integer $n$, use the Ballantine–Welch convention to define the following counts.\n\n- $p_{ou}^{ed}(n)$ counts the partitions of $n$ in which every odd part is smaller than every even part.\n- $p_{ed}^{ou}(n)$ counts the partitions of $n$ in which every even part is smaller than every odd part.\n\nProve that\n$$\np_{ou}^{ed}(n) > 2p_{ed}^{ou}(n)\n$$\nfor $n=23$ and for every integer $n\\ge 25$.",
+      "title": "The factor of two for parity-separated partitions in the Ballantine–Welch convention"
+    },
+    "zh": {
+      "contribution": "形式化陈述对无序整数分拆计数，要求偶数部件两两不同，容许奇数部件重复，并在权重二十三及每个至少为二十五的权重上陈述严格二倍不等式。",
+      "credit": "Abdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta 和 Manjil P. Saikia 在猜想 10.3 第二问提出这个范围。约定以 Cristina Ballantine 和 Amanda Welch 命名。论文作者利用 Kathrin Bringmann、William Craig 和 Caner Nazaroglu 的渐近结果，推出充分大权重上的不等式。",
+      "motivation": "调换分拆中奇数和偶数部件的上下顺序会改变计数。两类都纳入符合条件的纯奇和纯偶分拆后，猜想给出奇数部件在下的一类严格多于反向计数两倍的具体权重范围。",
+      "statement": "对每个正整数 $n$，在 Ballantine–Welch 约定下定义以下两个计数。\n\n- $p_{ou}^{ed}(n)$ 表示 $n$ 的分拆中每个奇数部件都小于每个偶数部件的分拆数。\n- $p_{ed}^{ou}(n)$ 表示 $n$ 的分拆中每个偶数部件都小于每个奇数部件的分拆数。\n\n证明下式在 $n=23$ 以及所有整数 $n\\ge 25$ 时成立。\n$$\np_{ou}^{ed}(n) > 2p_{ed}^{ou}(n)\n$$",
+      "title": "Ballantine–Welch 约定下奇偶分离分拆的二倍不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011046-4C51-BallantineWelchParitySeparatedPartitionFactorTwo",
+  "review_scope": {
+    "boundary_cases": "Weights twenty-three and twenty-five satisfy the guard, and twenty-four is excluded. The definition admits both allowed single-parity families by universal quantification over pairs of opposite parity.",
+    "correspondence": {
+      "conclusion": "The count with odd parts below the even parts is strictly greater than twice the count with even parts below the odd parts.",
+      "correspondence": "In the Lean target each Nat.Partition stores a multiset of positive parts summing to the weight. The separated predicate enforces strict order between the blocks, the even filter enforces distinctness, and Nat.card counts each subtype. Lower parity one gives the larger side in the asserted inequality.",
+      "definitions": "Pages 1–3 define ordinary partitions and the parity families. The subscript gives the lower block, and the superscript gives the upper block. For both families the even parts are distinct, odd parts may repeat, and part one is allowed.",
+      "hypotheses": "The weight is positive and belongs to the stated disjoint union of a singleton and a tail. The natural-number disjunction in the target implies positivity on either branch.",
+      "reviewer": "site-review-OYqLrj5Xa3FFndveYF2mu29LE08aUFEDhuQJK-snOiQ",
+      "scope": "The target is the separate Convention (BW) clause of Conjecture 10.3. Theorem 1.13 establishes the factor of two under Convention (A), and Remark 10.6 supplies an asymptotic result in Convention (BW). The original authors pose the explicit range in this clause.",
+      "source_statement": "The second sentence of Conjecture 10.3 on page 19 asserts inequality (1.16) from page 5 in Convention (BW), at weight twenty-three and at every weight from twenty-five onward."
+    },
+    "dependencies": "The target imports Mathlib and uses Nat.Partition, multiset membership and filtering, Nodup, and Nat.card. The two subtype definitions and the quantified comparison are written directly in the frozen target.",
+    "domains": "Weights are natural numbers under the stated range guard. Partition parts are positive natural numbers, and only lower parity zero or one is used in the comparison.",
+    "nonvacuity": "Weight twenty-three satisfies the guard. At every admitted weight the partition into ones belongs to both subtypes, and a single even part also belongs to both when the weight is even.",
+    "preparer": "site-publication-899db07fd9f845a4ee9a7a0ec2f190b734020ab7",
+    "reviewer": "site-review-OYqLrj5Xa3FFndveYF2mu29LE08aUFEDhuQJK-snOiQ",
+    "source_sha256": "6ea9e2de14c0ed8299000caa956631ea0308ff3071dda3595fb2c033c8c7abf3",
+    "target_digest": "9535f24a24d59c2cf45ddea4c6e09396fdb67668a504ea66655b5f5686acf3bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdulaziz M. Alanazi",
+      "Gitartha Kalita",
+      "Pankaj Jyoti Mahanta",
+      "Manjil P. Saikia"
+    ],
+    "locator": "The second clause of Conjecture 10.3 on page 19, referring to inequality (1.16) on page 5. The families are defined on page 1 and Convention (BW) on page 2.",
+    "path": "README.md",
+    "prior_credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, Manjil P. Saikia posed the explicit range in Conjecture 10.3. The name of the convention credits Cristina Ballantine and Amanda Welch. Remark 10.6 uses asymptotic main terms of Kathrin Bringmann, William Craig and Caner Nazaroglu to establish the inequality for all sufficiently large weights.",
+    "revision": "899db07fd9f845a4ee9a7a0ec2f190b734020ab7",
+    "sha256": "6ea9e2de14c0ed8299000caa956631ea0308ff3071dda3595fb2c033c8c7abf3"
+  },
+  "source_digest": "6ea9e2de14c0ed8299000caa956631ea0308ff3071dda3595fb2c033c8c7abf3",
+  "sources": {
+    "README.md": {
+      "sha256": "6ea9e2de14c0ed8299000caa956631ea0308ff3071dda3595fb2c033c8c7abf3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let separated (n lowerParity : ℕ) (q : Nat.Partition n) : Prop :=\n    ∀ a ∈ q.parts, ∀ b ∈ q.parts,\n      a % 2 = lowerParity → b % 2 = 1 - lowerParity → a < b\n  let count (n lowerParity : ℕ) : ℕ :=\n    Nat.card {q : Nat.Partition n //\n      separated n lowerParity q ∧\n        (q.parts.filter (fun part => part % 2 = 0)).Nodup}\n  ∀ n : ℕ, (n = 23 ∨ 25 ≤ n) → 2 * count n 0 < count n 1\n",
+    "state": "preparing",
+    "target_digest": "9535f24a24d59c2cf45ddea4c6e09396fdb67668a504ea66655b5f5686acf3bf"
+  },
+  "target_id": "proposition"
+}
