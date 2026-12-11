@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011046-4C51-BallantineWelchParitySeparatedPartitionFactorTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, use the Ballantine–Welch convention to define the following counts.\n\n- $p_{ou}^{ed}(n)$ counts the partitions of $n$ in which every odd part is smaller than every even part.\n- $p_{ed}^{ou}(n)$ counts the partitions of $n$ in which every even part is smaller than every odd part.\n\nProve that\n$$\np_{ou}^{ed}(n) > 2p_{ed}^{ou}(n)\n$$\nfor $n=23$ and for every integer $n\\ge 25$.",
+          "title": "The factor of two for parity-separated partitions in the Ballantine–Welch convention",
+          "value": "The conjecture specifies where a factor of two holds when comparing the two possible orders of the parity blocks, with both allowed single-parity families included."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，在 Ballantine–Welch 约定下定义以下两个计数。\n\n- $p_{ou}^{ed}(n)$ 表示 $n$ 的分拆中每个奇数部件都小于每个偶数部件的分拆数。\n- $p_{ed}^{ou}(n)$ 表示 $n$ 的分拆中每个偶数部件都小于每个奇数部件的分拆数。\n\n证明下式在 $n=23$ 以及所有整数 $n\\ge 25$ 时成立。\n$$\np_{ou}^{ed}(n) > 2p_{ed}^{ou}(n)\n$$",
+          "title": "Ballantine–Welch 约定下奇偶分离分拆的二倍不等式",
+          "value": "猜想给出两种奇偶块排列的分拆计数满足严格二倍不等式的具体范围，两类计数都纳入符合条件的纯奇与纯偶分拆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdulaziz M. Alanazi",
+          "Gitartha Kalita",
+          "Pankaj Jyoti Mahanta",
+          "Manjil P. Saikia"
+        ],
+        "locator": "The second clause of Conjecture 10.3 on page 19, referring to inequality (1.16) on page 5. The families are defined on page 1 and Convention (BW) on page 2.",
+        "path": "README.md",
+        "prior_credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, Manjil P. Saikia posed the explicit range in Conjecture 10.3. The name of the convention credits Cristina Ballantine and Amanda Welch. Remark 10.6 uses asymptotic main terms of Kathrin Bringmann, William Craig and Caner Nazaroglu to establish the inequality for all sufficiently large weights.",
+        "revision": "899db07fd9f845a4ee9a7a0ec2f190b734020ab7",
+        "sha256": "6ea9e2de14c0ed8299000caa956631ea0308ff3071dda3595fb2c033c8c7abf3"
+      },
+      "state": "preparing",
+      "target_digest": "9535f24a24d59c2cf45ddea4c6e09396fdb67668a504ea66655b5f5686acf3bf"
+    }
+  }
 }
